@@ -1,0 +1,19 @@
+{
+  "zona": "Europe/Paris",
+  "mensajes": [
+    "Bienvenidos a Radio El Tocadiscos · Jazz, rock y mucho más",
+    "Pide tu canción o envía una dedicatoria desde la cabina",
+    "Gracias por escucharnos desde cualquier rincón del mundo"
+  ],
+  "programas": [
+    { "dias": [1, 2, 3, 4, 5], "inicio": "08:00", "fin": "10:00", "nombre": "Despertar con jazz" },
+    { "dias": [1, 2, 3, 4, 5], "inicio": "12:00", "fin": "14:00", "nombre": "Clásicos del mediodía" },
+    { "dias": [1, 2, 3, 4, 5], "inicio": "18:00", "fin": "20:00", "nombre": "Rock de siempre" },
+    { "dias": [6, 0], "inicio": "16:00", "fin": "19:00", "nombre": "Tarde de vinilos" },
+    { "dias": [5, 6], "inicio": "22:00", "fin": "01:00", "nombre": "Noche de blues" }
+  ],
+  "contacto": {
+    "whatsapp": "",
+    "email": ""
+  }
+}
