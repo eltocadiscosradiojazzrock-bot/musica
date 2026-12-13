@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio El Tocadiscos</title>
+<style>
+* { box-sizing:border-box; margin:0; }
+html, body { height:100%; }
+body { display:flex; justify-content:center; overflow:hidden; background:#14110f; color:#eee; font-family:'Segoe UI',Roboto,Arial,sans-serif; }
+.app { width:100%; max-width:430px; height:100%; display:flex; flex-direction:column; gap:8px; padding:10px;
+  background:repeating-linear-gradient(90deg,#6c3f1f 0 6px,#5b3319 6px 9px,#74482a 9px 17px); box-shadow:0 0 40px #000; }
+.panel { background:linear-gradient(#3a3a40,#1c1c20); border:1px solid #000; border-radius:10px; padding:8px 12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 3px 8px rgba(0,0,0,.5); }
+
+/* barra superior */
+.top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.brand { font:800 .8em 'Courier New',monospace; letter-spacing:3px; color:#ff8c00; text-shadow:0 0 8px rgba(255,140,0,.7); }
+.air { font:900 .78em 'Arial Black',Impact,sans-serif; letter-spacing:3px; padding:2px 10px; border-radius:6px; border:2px solid #ff3b30; color:#fff0ee; background:#3a0b0b; text-shadow:0 0 6px #ff3b30, 0 0 14px #ff3b30; box-shadow:0 0 10px #ff3b30, inset 0 0 6px rgba(255,59,48,.5); animation:onair 1.6s ease-in-out infinite alternate; }
+.air.off { border-color:#4a3a3a; color:#5a4a4a; background:#1b1416; text-shadow:none; box-shadow:none; animation:none; }
+@keyframes onair { from { box-shadow:0 0 6px #ff3b30, inset 0 0 4px rgba(255,59,48,.4); } to { box-shadow:0 0 14px #ff3b30, 0 0 26px rgba(255,59,48,.6), inset 0 0 8px rgba(255,59,48,.6); } }
+.lst { font:700 .68em 'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; color:#ffd08a; text-shadow:0 0 6px #ff8c00; }
+.lst b { font-size:1.3em; color:#ffc04d; }
+
+/* pantalla VFD: tema actual y siguiente */
+.vfd { background:#0a0804; box-shadow:inset 0 0 14px #000, 0 0 12px rgba(255,140,0,.25); }
+.ln { display:flex; align-items:center; gap:10px; min-height:26px; }
+.ln + .ln { margin-top:2px; }
+.ln b { flex:0 0 50px; font:700 .62em 'Courier New',monospace; letter-spacing:2px; color:#ffd08a; opacity:.8; text-shadow:0 0 6px #ff8c00; }
+.tx { flex:1; min-width:0; overflow:hidden; white-space:nowrap; font:600 .92em 'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; color:#ffc04d; text-shadow:0 0 6px #ff8c00, 0 0 14px rgba(255,106,0,.6); }
+.tx span { display:inline-block; }
+.tx span.run { animation:mq var(--d,12s) linear infinite; }
+@keyframes mq { to { transform:translateX(-50%); } }
+
+/* platina */
+.deck { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#26262b,#0f0f12); box-shadow:inset 0 0 18px #000; }
+.box { position:relative; height:min(100%, 78vw); aspect-ratio:1/1; max-width:300px; }
+.disc { position:absolute; top:0; left:0; width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 5px #b9b9c0, 0 0 0 8px #555, 0 8px 18px rgba(0,0,0,.7);
+  background:conic-gradient(from 0deg,rgba(255,255,255,.14),transparent 22%,rgba(255,255,255,.12) 50%,transparent 72%,rgba(255,255,255,.14)),
+             repeating-radial-gradient(circle at center,#0c0c0c 0 2px,#1b1b1b 3px 4px);
+  animation:spin 1.8s linear infinite; animation-play-state:paused; }
+.playing .disc { animation-play-state:running; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.label { position:absolute; top:27%; left:27%; width:46%; height:46%; border-radius:50%; background:#ff8c00 center/cover no-repeat; border:3px solid #222; }
+.label::after { content:""; position:absolute; top:50%; left:50%; width:8px; height:8px; margin:-4px; border-radius:50%; background:#111; box-shadow:0 0 0 1px #888; }
+.arm { position:absolute; top:calc(4% - 8px); left:calc(108% - 6px); width:12px; height:calc(60% - 4px); border-radius:6px; background:linear-gradient(90deg,#9a9aa2,#f1f1f4,#8a8a92);
+  transform-origin:50% 8px; transform:rotate(-8deg); transition:transform 1.2s ease; box-shadow:2px 4px 6px rgba(0,0,0,.6); }
+.arm::before { content:""; position:absolute; top:-8px; left:-10px; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#eee,#666); box-shadow:0 2px 6px #000; }
+.arm::after { content:""; position:absolute; bottom:-12px; left:-5px; width:22px; height:24px; border-radius:4px; background:#222; border-bottom:4px solid #ff8c00; }
+.playing .arm { transform:rotate(21.5deg); }
+
+/* controles: reproducir + botón de volumen redondo */
+.ctl { display:flex; align-items:center; justify-content:space-around; gap:10px; }
+.round { width:68px; height:68px; border-radius:50%; border:2px solid #111; cursor:pointer; padding:0; color:#222; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#f4f4f7,#8d8d95); box-shadow:0 4px 8px rgba(0,0,0,.6), inset 0 -3px 6px rgba(0,0,0,.3); }
+.round svg { width:30px; height:30px; }
+.round .ip { display:none; }
+.playing .round .ip { display:block; }
+.playing .round .ia { display:none; }
+.round.pulse { animation:pulse 1.2s ease-in-out infinite; }
+.playing .round { box-shadow:0 0 14px #ff8c00, 0 4px 8px rgba(0,0,0,.6); }
+@keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(255,140,0,.7), 0 4px 8px rgba(0,0,0,.6); } 50% { box-shadow:0 0 0 12px rgba(255,140,0,0), 0 4px 8px rgba(0,0,0,.6); } }
+.vol { display:flex; align-items:center; gap:6px; }
+.mini { width:28px; height:28px; border-radius:50%; border:1px solid #5a4a30; background:#0a0804; color:#ffd08a; font:700 1em 'Courier New',monospace; cursor:pointer; text-shadow:0 0 6px #ff8c00; }
+.kw { position:relative; width:128px; height:128px; display:grid; place-items:center; }
+.dot { position:absolute; top:50%; left:50%; width:7px; height:7px; margin:-3.5px; border-radius:50%; background:#2a2118; }
+.dot.on { background:#ffb000; box-shadow:0 0 6px #ff8c00, 0 0 12px #ff8c00; }
+.dot.hot.on { background:#ff4b3a; box-shadow:0 0 6px #ff3b30, 0 0 12px #ff3b30; }
+.knob { position:relative; width:90px; height:90px; border-radius:50%; cursor:ns-resize; outline:none; touch-action:none; user-select:none;
+  background:radial-gradient(circle at 35% 30%,#555,#161616 70%); box-shadow:0 6px 14px rgba(0,0,0,.7), inset 0 2px 3px rgba(255,255,255,.18); }
+.knob:focus-visible { box-shadow:0 0 0 3px #ff8c00, 0 6px 14px rgba(0,0,0,.7); }
+.cap { position:absolute; top:13px; left:13px; right:13px; bottom:13px; border-radius:50%; transform:rotate(-135deg);
+  background:conic-gradient(from 0deg,#9a9aa2,#e9e9ee,#8a8a92,#d7d7dc,#9a9aa2); box-shadow:inset 0 0 0 2px #222, 0 2px 4px rgba(0,0,0,.6); }
+.cap i { position:absolute; top:5px; left:50%; width:4px; height:16px; margin-left:-2px; border-radius:2px; background:#ff8c00; box-shadow:0 0 8px #ff8c00; }
+.vtxt { position:absolute; bottom:-2px; left:0; right:0; text-align:center; font:700 .62em 'Courier New',monospace; letter-spacing:2px; color:#ffd08a; text-shadow:0 0 6px #ff8c00; }
+.msg { text-align:center; font:700 .66em 'Courier New',monospace; letter-spacing:1px; text-transform:uppercase; color:#ffd08a; min-height:1.2em; }
+@media (prefers-reduced-motion:reduce) { .disc, .air, .round.pulse, .tx span.run { animation:none; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="panel top">
+    <span class="brand">EL TOCADISCOS</span>
+    <span class="air off" id="air">OFF LINE</span>
+    <span class="lst"><b id="lst">–</b> oyentes</span>
+  </div>
+
+  <div class="panel vfd">
+    <div class="ln"><b>AHORA</b><div class="tx"><span id="nowT">—</span></div></div>
+    <div class="ln"><b>SIGUE</b><div class="tx"><span id="nextT">—</span></div></div>
+  </div>
+
+  <div class="panel deck">
+    <div class="box">
+      <div class="disc"><div class="label" id="label"></div></div>
+      <div class="arm"></div>
+    </div>
+  </div>
+
+  <div class="panel ctl">
+    <button id="play" class="round" type="button" aria-label="Reproducir o pausar">
+      <svg class="ia" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20" fill="currentColor"/></svg>
+      <svg class="ip" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>
+    </button>
+    <div class="vol">
+      <button id="vDn" class="mini" type="button" aria-label="Bajar volumen">−</button>
+      <div class="kw" id="kw">
+        <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" title="Arrastre arriba o abajo, use la rueda del ratón o las flechas">
+          <div class="cap" id="cap"><i></i></div>
+        </div>
+        <div class="vtxt">VOL <span id="vpct">80</span></div>
+      </div>
+      <button id="vUp" class="mini" type="button" aria-label="Subir volumen">+</button>
+    </div>
+  </div>
+  <div class="msg" id="msg">Pulsa ▶ para escuchar</div>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<script>
+(function () {
+  // ====== AJUSTES ======
+  var BASE = "https://eltocadiscos.ddns.net";     // su servidor (vía Caddy)
+  var STREAM = BASE + "/stream/1/";               // ruta del audio
+  // =====================
+  function $(id) { return document.getElementById(id); }
+  var app = $("app"), audio = $("audio"), lastSong = "", live = false, GAP = "   \u2022   ";
+
+  function get(path) {
+    var sep = path.indexOf("?") > -1 ? "&" : "?";
+    return fetch(BASE + path + sep + "_=" + Date.now()).then(function (r) {
+      if (!r.ok) { throw new Error("http"); }
+      return r.text();
+    });
+  }
+  function msg(t) { $("msg").textContent = t; }
+
+  // ---- Texto que se desplaza si no cabe ----
+  function setMq(id, text) {
+    var sp = $(id), box = sp.parentNode;
+    sp.className = ""; sp.style.removeProperty("--d"); sp.textContent = text;
+    if (sp.offsetWidth > box.clientWidth + 1) {
+      sp.textContent = text + GAP + text + GAP;
+      sp.style.setProperty("--d", Math.max(8, sp.offsetWidth / 2 / 40) + "s");
+      sp.className = "run";
+    }
+  }
+
+  // ---- Volumen: botón redondo (arrastrar, rueda, flechas o botones + y −) ----
+  var vol = 0.8, dots = [], knob = $("knob"), drag = null;
+  var N = 11, i, d;
+  for (i = 0; i !== N; i++) {
+    d = document.createElement("div");
+    d.className = "dot" + (i >= 8 ? " hot" : "");
+    d.style.transform = "rotate(" + (-135 + i * 27) + "deg) translateY(-58px)";
+    $("kw").appendChild(d); dots.push(d);
+  }
+  function setVol(v) {
+    vol = Math.max(0, Math.min(1, v));
+    audio.volume = vol;
+    $("cap").style.transform = "rotate(" + (-135 + vol * 270) + "deg)";
+    dots.forEach(function (x, k) { x.classList.toggle("on", vol > 0.001 ? (k / (N - 1) <= vol + 0.0001) : false); });
+    $("vpct").textContent = Math.round(vol * 100);
+    knob.setAttribute("aria-valuenow", Math.round(vol * 100));
+    try { localStorage.setItem("popVol", String(vol)); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = parseFloat(localStorage.getItem("popVol")); } catch (e) {}
+  setVol(isNaN(saved) || saved === null ? 0.8 : saved);
+
+  knob.addEventListener("pointerdown", function (e) { drag = { y: e.clientY, v: vol }; try { knob.setPointerCapture(e.pointerId); } catch (x) {} });
+  knob.addEventListener("pointermove", function (e) { if (drag) { setVol(drag.v + (drag.y - e.clientY) / 150); } });
+  knob.addEventListener("pointerup", function () { drag = null; });
+  knob.addEventListener("pointercancel", function () { drag = null; });
+  knob.addEventListener("wheel", function (e) { e.preventDefault(); setVol(vol + (e.deltaY < 0 ? 0.05 : -0.05)); }, { passive: false });
+  knob.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowUp" || k === "ArrowRight") { setVol(vol + 0.05); e.preventDefault(); }
+    else if (k === "ArrowDown" || k === "ArrowLeft") { setVol(vol - 0.05); e.preventDefault(); }
+    else if (k === "PageUp") { setVol(vol + 0.2); e.preventDefault(); }
+    else if (k === "PageDown") { setVol(vol - 0.2); e.preventDefault(); }
+    else if (k === "Home") { setVol(0); e.preventDefault(); }
+    else if (k === "End") { setVol(1); e.preventDefault(); }
+  });
+  $("vUp").onclick = function () { setVol(vol + 0.1); };
+  $("vDn").onclick = function () { setVol(vol - 0.1); };
+
+  // ---- Reproducción ----
+  function play() {
+    msg("Conectando…");
+    audio.src = STREAM; audio.load();
+    var p = audio.play();
+    if (p) { p.catch(function () { app.classList.remove("playing"); $("play").classList.add("pulse"); msg("Pulsa ▶ para escuchar"); }); }
+  }
+  function stop() {
+    audio.pause(); audio.removeAttribute("src"); audio.load();
+    app.classList.remove("playing"); msg("En pausa");
+  }
+  $("play").onclick = function () { $("play").classList.remove("pulse"); if (audio.paused) { play(); } else { stop(); } };
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space") { if (e.target === document.body) { e.preventDefault(); $("play").click(); } }
+  });
+  audio.addEventListener("playing", function () { app.classList.add("playing"); $("play").classList.remove("pulse"); msg("Sonando en directo"); });
+  audio.addEventListener("waiting", function () { msg("Cargando…"); });
+  audio.addEventListener("error", function () {
+    if (audio.getAttribute("src")) { app.classList.remove("playing"); msg("Sin señal"); }
+  });
+
+  // ---- Tema actual, siguiente y carátula ----
+  function split(s) { var k = s.indexOf(" - "); return k > -1 ? { a: s.slice(0, k).trim(), t: s.slice(k + 3).trim() } : { a: "", t: s.trim() }; }
+  function cover(song) {
+    var p = split(song);
+    $("label").style.backgroundImage = "";
+    fetch("https://itunes.apple.com/search?limit=1&media=music&term=" + encodeURIComponent(p.a + " " + p.t))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var x = j.results ? j.results[0] : null;
+        if (x) { $("label").style.backgroundImage = "url(" + x.artworkUrl100.replace("100x100", "400x400") + ")"; }
+      }).catch(function () {});
+  }
+  function refresh() {
+    get("/currentsong?sid=1").then(function (t) {
+      t = t.trim();
+      if (!t) { return; }
+      if (t !== lastSong) {
+        lastSong = t; setMq("nowT", t); cover(t);
+        document.title = "\u266a " + t + " \u00b7 Radio El Tocadiscos";
+      }
+    }).catch(function () { if (!lastSong) { setMq("nowT", "Sin conexión"); } });
+    get("/nextsong?sid=1").then(function (t) { setMq("nextT", t.trim() || "—"); }).catch(function () {});
+  }
+  function status() {
+    get("/stats?sid=1&json=1").then(function (t) {
+      var d = JSON.parse(t);
+      live = (d.streamstatus === 1) || (d.streamstatus === "1");
+      $("air").className = live ? "air" : "air off";
+      $("air").textContent = live ? "ON AIR" : "OFF LINE";
+      $("lst").textContent = live ? String(d.currentlisteners || 0) : "–";
+    }).catch(function () { $("air").className = "air off"; $("air").textContent = "OFF LINE"; $("lst").textContent = "–"; });
+  }
+
+  refresh(); status();
+  setInterval(refresh, 15000);
+  setInterval(status, 10000);
+  play();   // intenta empezar solo; si el navegador lo impide, el botón ▶ parpadea
+})();
+</script>
+</body>
+</html>
