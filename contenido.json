@@ -1,0 +1,394 @@
+{
+ "preguntas": [
+  {
+   "p": "¿Qué grupo publicó «The Dark Side of the Moon» (1973)?",
+   "c": "Pink Floyd",
+   "f": [
+    "Led Zeppelin",
+    "Queen",
+    "Genesis"
+   ]
+  },
+  {
+   "p": "¿Quién era el cantante de Queen?",
+   "c": "Freddie Mercury",
+   "f": [
+    "Robert Plant",
+    "Roger Daltrey",
+    "Mick Jagger"
+   ]
+  },
+  {
+   "p": "¿De qué ciudad británica eran The Beatles?",
+   "c": "Liverpool",
+   "f": [
+    "Londres",
+    "Manchester",
+    "Sheffield"
+   ]
+  },
+  {
+   "p": "¿Qué trompetista grabó «Kind of Blue» (1959)?",
+   "c": "Miles Davis",
+   "f": [
+    "Louis Armstrong",
+    "Chet Baker",
+    "Dizzy Gillespie"
+   ]
+  },
+  {
+   "p": "¿Qué banda argentina publicó «Signos» (1986)?",
+   "c": "Soda Stereo",
+   "f": [
+    "Los Fabulosos Cadillacs",
+    "Maná",
+    "Café Tacvba"
+   ]
+  },
+  {
+   "p": "¿Qué músico uruguayo ganó un Óscar por «Al otro lado del río»?",
+   "c": "Jorge Drexler",
+   "f": [
+    "Rubén Rada",
+    "Jaime Roos",
+    "Eduardo Mateo"
+   ]
+  },
+  {
+   "p": "¿Qué banda grabó «Nevermind» (1991)?",
+   "c": "Nirvana",
+   "f": [
+    "Pearl Jam",
+    "Soundgarden",
+    "Alice in Chains"
+   ]
+  },
+  {
+   "p": "¿En qué década salió «Thriller» de Michael Jackson?",
+   "c": "Años 80",
+   "f": [
+    "Años 70",
+    "Años 90",
+    "Años 60"
+   ]
+  },
+  {
+   "p": "¿Qué filósofo escribió que «sin música la vida sería un error»?",
+   "c": "Nietzsche",
+   "f": [
+    "Kant",
+    "Platón",
+    "Descartes"
+   ]
+  },
+  {
+   "p": "¿Cómo se llama el guitarrista de Led Zeppelin?",
+   "c": "Jimmy Page",
+   "f": [
+    "Eric Clapton",
+    "Jimi Hendrix",
+    "David Gilmour"
+   ]
+  },
+  {
+   "p": "¿Qué grupo irlandés publicó «The Joshua Tree» (1987)?",
+   "c": "U2",
+   "f": [
+    "The Cranberries",
+    "Thin Lizzy",
+    "The Pogues"
+   ]
+  },
+  {
+   "p": "¿Quién compuso «Las cuatro estaciones»?",
+   "c": "Antonio Vivaldi",
+   "f": [
+    "J. S. Bach",
+    "Mozart",
+    "Beethoven"
+   ]
+  },
+  {
+   "p": "¿Qué grupo británico publicó «Abbey Road» (1969)?",
+   "c": "The Beatles",
+   "f": [
+    "The Rolling Stones",
+    "The Who",
+    "The Kinks"
+   ]
+  },
+  {
+   "p": "¿Quién fue el cantante de The Doors?",
+   "c": "Jim Morrison",
+   "f": [
+    "Iggy Pop",
+    "Lou Reed",
+    "David Bowie"
+   ]
+  },
+  {
+   "p": "¿Qué saxofonista grabó «A Love Supreme» (1965)?",
+   "c": "John Coltrane",
+   "f": [
+    "Charlie Parker",
+    "Thelonious Monk",
+    "Duke Ellington"
+   ]
+  },
+  {
+   "p": "¿De qué país es el grupo ABBA?",
+   "c": "Suecia",
+   "f": [
+    "Noruega",
+    "Dinamarca",
+    "Finlandia"
+   ]
+  },
+  {
+   "p": "¿Qué artista publicó «Purple Rain» (1984)?",
+   "c": "Prince",
+   "f": [
+    "Michael Jackson",
+    "Stevie Wonder",
+    "David Bowie"
+   ]
+  },
+  {
+   "p": "¿Qué banda mexicana publicó «Re» (1994)?",
+   "c": "Café Tacvba",
+   "f": [
+    "Maná",
+    "Molotov",
+    "El Tri"
+   ]
+  },
+  {
+   "p": "¿Qué cantante grabó «Back to Black» (2006)?",
+   "c": "Amy Winehouse",
+   "f": [
+    "Adele",
+    "Duffy",
+    "Norah Jones"
+   ]
+  },
+  {
+   "p": "¿Qué artista española publicó «El mal querer» (2018)?",
+   "c": "Rosalía",
+   "f": [
+    "Alejandro Sanz",
+    "C. Tangana",
+    "Pablo Alborán"
+   ]
+  },
+  {
+   "p": "¿Qué compositor escribió la Novena sinfonía con el «Himno a la alegría»?",
+   "c": "Beethoven",
+   "f": [
+    "Mozart",
+    "Bach",
+    "Brahms"
+   ]
+  },
+  {
+   "p": "¿Cómo se llamaba el cantante de Nirvana?",
+   "c": "Kurt Cobain",
+   "f": [
+    "Eddie Vedder",
+    "Chris Cornell",
+    "Layne Staley"
+   ]
+  },
+  {
+   "p": "¿Qué instrumento tocaba Miles Davis?",
+   "c": "Trompeta",
+   "f": [
+    "Saxofón",
+    "Piano",
+    "Contrabajo"
+   ]
+  },
+  {
+   "p": "¿Qué cantante argentina era conocida como «La Negra»?",
+   "c": "Mercedes Sosa",
+   "f": [
+    "Soledad Pastorutti",
+    "Violeta Parra",
+    "Chavela Vargas"
+   ]
+  },
+  {
+   "p": "¿Qué músico jamaicano publicó «Exodus» (1977)?",
+   "c": "Bob Marley",
+   "f": [
+    "Peter Tosh",
+    "Jimmy Cliff",
+    "Toots Hibbert"
+   ]
+  },
+  {
+   "p": "¿Quién compuso «El lago de los cisnes»?",
+   "c": "Chaikovski",
+   "f": [
+    "Stravinski",
+    "Rajmáninov",
+    "Músorgski"
+   ]
+  },
+  {
+   "p": "¿Qué grupo publicó «Rumours» (1977)?",
+   "c": "Fleetwood Mac",
+   "f": [
+    "Eagles",
+    "ABBA",
+    "The Carpenters"
+   ]
+  },
+  {
+   "p": "¿Qué cantautor canadiense escribió «Hallelujah»?",
+   "c": "Leonard Cohen",
+   "f": [
+    "Neil Young",
+    "Joni Mitchell",
+    "Bob Dylan"
+   ]
+  },
+  {
+   "p": "¿Quién cantaba «Imagine»?",
+   "c": "John Lennon",
+   "f": [
+    "Paul McCartney",
+    "George Harrison",
+    "Ringo Starr"
+   ]
+  },
+  {
+   "p": "¿Qué banda de Dublín publicó «War» (1983)?",
+   "c": "U2",
+   "f": [
+    "The Cranberries",
+    "Thin Lizzy",
+    "The Pogues"
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "autor": "Pitágoras",
+   "texto": "Los intervalos musicales responden a proporciones numéricas simples (la octava es 2:1, la quinta 3:2). De ahí nació la idea de una «armonía de las esferas»: el universo como música hecha de números."
+  },
+  {
+   "autor": "Platón",
+   "texto": "En La República sostiene que la música educa el carácter: ciertos modos fortalecen el ánimo y otros lo ablandan. Por eso pedía vigilar qué música escucha una ciudad."
+  },
+  {
+   "autor": "Aristóteles",
+   "texto": "En la Política defiende la música como educación, como placer noble y como catarsis: una forma de descargar y ordenar las emociones."
+  },
+  {
+   "autor": "Leibniz",
+   "texto": "Veía la música como un ejercicio oculto de aritmética: el alma cuenta sin saber que cuenta."
+  },
+  {
+   "autor": "Rousseau",
+   "texto": "En su ensayo sobre el origen de las lenguas sostiene que la melodía es anterior a la palabra: primero se cantó, después se habló."
+  },
+  {
+   "autor": "Schopenhauer",
+   "texto": "En El mundo como voluntad y representación la música es el arte supremo, porque no copia el mundo: expresa directamente la fuerza que lo mueve."
+  },
+  {
+   "autor": "Nietzsche",
+   "texto": "«Sin música, la vida sería un error» (El crepúsculo de los ídolos, 1888)."
+  },
+  {
+   "autor": "Nietzsche",
+   "texto": "En El nacimiento de la tragedia opone lo apolíneo (la forma, la imagen) y lo dionisíaco (el éxtasis, el ritmo). La música es, para él, el arte dionisíaco por excelencia."
+  },
+  {
+   "autor": "Theodor Adorno",
+   "texto": "Criticó la «industria cultural»: cuando la música se vuelve producto estandarizado y repetido, dice, la escucha se adormece. ¿Y hoy, con el streaming?"
+  },
+  {
+   "autor": "Boecio",
+   "texto": "En De institutione musica distinguió tres músicas: la del universo (mundana), la del cuerpo y el alma (humana) y la que suena en los instrumentos."
+  },
+  {
+   "autor": "San Agustín",
+   "texto": "En De musica define la música como la ciencia de modular bien: no solo sonar, sino sonar con medida y orden."
+  },
+  {
+   "autor": "Confucio",
+   "texto": "Veía en la música y en los ritos la base de la armonía social: la buena música educa y la mala desordena."
+  },
+  {
+   "autor": "Hegel",
+   "texto": "En su Estética considera la música el arte de la interioridad: no muestra cosas, expresa el mundo íntimo del sentimiento."
+  },
+  {
+   "autor": "Kierkegaard",
+   "texto": "En O lo uno o lo otro dedica páginas a Don Giovanni de Mozart como la expresión musical más pura del deseo sensual."
+  },
+  {
+   "autor": "Susanne Langer",
+   "texto": "En Philosophy in a New Key propone que la música es un símbolo de la vida emocional: no provoca sentimientos, los configura."
+  },
+  {
+   "autor": "John Cage",
+   "texto": "Con 4′33″ (1952) propuso que el silencio y los sonidos del ambiente también son música: escuchar es parte de componer."
+  }
+ ],
+ "artistas": [
+  "The Beatles",
+  "The Rolling Stones",
+  "Led Zeppelin",
+  "Pink Floyd",
+  "Queen",
+  "David Bowie",
+  "Bob Dylan",
+  "Jimi Hendrix",
+  "The Who",
+  "Deep Purple",
+  "Black Sabbath",
+  "AC/DC",
+  "Fleetwood Mac",
+  "Eagles",
+  "Elton John",
+  "Santana",
+  "Bob Marley",
+  "Miles Davis",
+  "John Coltrane",
+  "Nina Simone",
+  "Aretha Franklin",
+  "Stevie Wonder",
+  "Prince",
+  "Michael Jackson",
+  "Madonna",
+  "U2",
+  "The Cure",
+  "The Smiths",
+  "Depeche Mode",
+  "Soda Stereo",
+  "Charly García",
+  "Mercedes Sosa",
+  "Joan Manuel Serrat",
+  "Silvio Rodríguez",
+  "Café Tacvba",
+  "Maná",
+  "Nirvana",
+  "Pearl Jam",
+  "Radiohead",
+  "Oasis",
+  "Blur",
+  "Coldplay",
+  "Amy Winehouse",
+  "Adele",
+  "Rosalía",
+  "Shakira",
+  "Gloria Estefan",
+  "Celia Cruz",
+  "Rubén Blades",
+  "Caetano Veloso",
+  "Gilberto Gil",
+  "Jorge Drexler"
+ ]
+}
